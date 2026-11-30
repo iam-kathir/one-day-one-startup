@@ -1412,6 +1412,12 @@ button {
   border-radius: 9999px;
   overflow: hidden;
   position: relative;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.nav-scrubber-track:hover {
+  transform: scaleY(1.5);
 }
 
 .nav-scrubber-fill {
@@ -1429,6 +1435,65 @@ button {
   color: var(--color-text-tertiary);
   min-width: 30px;
   text-align: right;
+}
+
+/* Chapter Popover Menu */
+.chapter-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 210px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+  z-index: 100;
+}
+
+.chapter-popover.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.chapter-popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition: all 140ms var(--ease);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.chapter-popover-item:hover,
+.chapter-popover-item.active {
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
+}
+
+.chapter-popover-item .item-num {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-family: var(--font-h);
 }
 
 /* Reduced Motion Safety */
@@ -2000,14 +2065,39 @@ button {
      STICKY BOTTOM CHAPTER NAVIGATOR
      ========================================================================== -->
 <aside class="bottom-chapter-navigator" id="chapterNav" aria-label="Page scroll chapter navigation">
-  <button class="nav-chapter-title-btn" id="navChapterBtn" type="button">
+  <!-- Interactive Chapter Popover Menu -->
+  <div class="chapter-popover" id="chapterPopover" role="menu" aria-label="Chapters">
+    <button class="chapter-popover-item" data-target="about" type="button" role="menuitem">
+      <span>About</span><span class="item-num">01</span>
+    </button>
+    <button class="chapter-popover-item" data-target="gain" type="button" role="menuitem">
+      <span>What You Gain</span><span class="item-num">02</span>
+    </button>
+    <button class="chapter-popover-item" data-target="areas" type="button" role="menuitem">
+      <span>Areas Explored</span><span class="item-num">03</span>
+    </button>
+    <button class="chapter-popover-item" data-target="how" type="button" role="menuitem">
+      <span>Timeline</span><span class="item-num">04</span>
+    </button>
+    <button class="chapter-popover-item" data-target="who" type="button" role="menuitem">
+      <span>Eligibility</span><span class="item-num">05</span>
+    </button>
+    <button class="chapter-popover-item" data-target="register" type="button" role="menuitem">
+      <span>Registration</span><span class="item-num">06</span>
+    </button>
+    <button class="chapter-popover-item" data-target="faq" type="button" role="menuitem">
+      <span>FAQ</span><span class="item-num">07</span>
+    </button>
+  </div>
+
+  <button class="nav-chapter-title-btn" id="navChapterBtn" type="button" aria-haspopup="true" aria-expanded="false">
     <span id="navChapterText">About</span>
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
       <path d="M18 15l-6-6-6 6"/>
     </svg>
   </button>
   
-  <div class="nav-scrubber-track" id="navScrubber" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+  <div class="nav-scrubber-track" id="navScrubber" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" title="Click to jump">
     <div class="nav-scrubber-fill" id="navScrubberFill"></div>
   </div>
 
@@ -2181,15 +2271,44 @@ function updateScrollProgress() {
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
 updateScrollProgress();
 
-// Click Chapter button to cycle or jump to next section
-if (navChapterBtn) {
-  navChapterBtn.addEventListener('click', () => {
-    const currentName = navChapterText ? navChapterText.textContent : '';
-    const currentIndex = sections.findIndex(s => s.getAttribute('data-chapter') === currentName);
-    const nextIndex = (currentIndex + 1) % sections.length;
-    if (sections[nextIndex]) {
-      sections[nextIndex].scrollIntoView({ behavior: 'smooth' });
+// Scrubber click to seek
+const navScrubber = document.getElementById('navScrubber');
+if (navScrubber) {
+  navScrubber.addEventListener('click', e => {
+    const rect = navScrubber.getBoundingClientRect();
+    const clickPct = (e.clientX - rect.left) / rect.width;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: clickPct * docHeight, behavior: 'smooth' });
+  });
+}
+
+// Chapter Popover toggle & selection
+const chapterPopover = document.getElementById('chapterPopover');
+if (navChapterBtn && chapterPopover) {
+  navChapterBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = chapterPopover.classList.contains('is-open');
+    chapterPopover.classList.toggle('is-open', !isOpen);
+    navChapterBtn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+  });
+
+  document.addEventListener('click', e => {
+    if (chapterNav && !chapterNav.contains(e.target)) {
+      chapterPopover.classList.remove('is-open');
+      navChapterBtn.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  document.querySelectorAll('.chapter-popover-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const targetId = item.getAttribute('data-target');
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+      chapterPopover.classList.remove('is-open');
+      navChapterBtn.setAttribute('aria-expanded', 'false');
+    });
   });
 }
 
