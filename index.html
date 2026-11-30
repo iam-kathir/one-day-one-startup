@@ -164,7 +164,7 @@ button {
 }
 
 /* ==========================================================================
-   STAGE BACKGROUND & PARALLAX GLOW (Section 5)
+   STAGE BACKGROUND & PARALLAX GLOW
    ========================================================================== */
 .stage {
   position: fixed;
@@ -330,7 +330,7 @@ button {
 }
 
 /* ==========================================================================
-   HERO & STAGE REVEAL (Section 5.1)
+   HERO & STAGE REVEAL
    ========================================================================== */
 .hero {
   position: relative;
@@ -349,7 +349,6 @@ button {
   z-index: 2;
 }
 
-/* Spotlight Beam Sweep across Stage */
 .beam {
   position: absolute;
   top: -20%;
@@ -412,7 +411,6 @@ h1 {
   animation: revealFade 1.2s 1.05s var(--ease-out) forwards;
 }
 
-/* EDC CIT Brand Lockup (Equal size text placeholders) */
 .lock {
   display: inline-flex;
   align-items: center;
@@ -438,7 +436,7 @@ h1 {
 }
 
 /* ==========================================================================
-   LIVING WAVEFORM (Section 5.2 - Pointer & Scroll Reactive)
+   LIVING WAVEFORM (Point 2: Drive idle with OPACITY so --react survives!)
    ========================================================================== */
 .waveform-section {
   max-width: var(--max-w);
@@ -457,37 +455,42 @@ h1 {
   user-select: none;
 }
 
+/* The idle animation changes ONLY opacity. Transform is driven exclusively by CSS & --react! */
 .wave span {
   flex: 0 0 3px;
   height: 100%;
   border-radius: 2px;
   background: linear-gradient(180deg, var(--ac) 0%, var(--sp) 100%);
-  opacity: 0.72;
-  transform: scaleY(calc(0.18 + var(--react, 0)));
+  transform: scaleY(calc(0.20 + var(--react, 0)));
   transform-origin: center;
-  transition: transform 0.15s ease-out, opacity 0.15s ease-out;
-  animation: waveLightUp 1.6s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * 55ms);
+  transition: transform 0.12s ease-out;
+  animation: waveOpacityPulse 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 45ms);
 }
 
-@keyframes waveLightUp {
-  0% { transform: scaleY(0.18); opacity: 0.6; }
-  100% { transform: scaleY(0.65); opacity: 0.95; }
+@keyframes waveOpacityPulse {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
 }
 
 /* ==========================================================================
-   PAGE SECTIONS & EDITORIAL LAYOUT
+   RESPONSIVE LAYOUT ENGINE (Point 1 & Point 5: Break the 7x Split)
    ========================================================================== */
 .sec {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 64px 20px;
   scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 84px);
+  width: 100%;
 }
 
+/* Base grid row for standard split sections below 860px */
 .row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .row > h2 {
@@ -498,7 +501,6 @@ h1 {
 
 .body p {
   margin: 0 0 18px;
-  max-width: 62ch;
   font-size: 1.08rem;
   line-height: 1.7;
 }
@@ -507,43 +509,93 @@ h1 {
   color: var(--mu);
 }
 
-/* Ruled List for What You Gain (Section 7) */
-.list {
+/* 1. ABOUT: FULL-WIDTH EDITORIAL LAYOUT */
+.editorial-about {
+  max-width: 820px;
+}
+
+.editorial-about h2 {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  margin-bottom: 28px;
+}
+
+.editorial-about .lead-p {
+  font-size: 1.32rem;
+  line-height: 1.6;
+  color: var(--tx);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.editorial-about .sub-p {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--mu);
+  margin-bottom: 24px;
+}
+
+/* 2. WHAT YOU GAIN: 2-COLUMN GROUPED LIST */
+.gain-layout {
+  display: grid;
+  gap: 32px;
+}
+
+.gain-header h2 {
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  margin-bottom: 8px;
+}
+
+.gain-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.list li {
-  padding: 18px 0 18px 22px;
-  border-left: 2px solid var(--bd);
-  max-width: 62ch;
+.gain-card {
+  background: var(--surf);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--ac);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 22px 24px;
   font-size: 1.05rem;
-  transition: border-color 0.25s, transform 0.25s;
+  line-height: 1.55;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s;
 }
 
-.list li:hover {
-  border-left-color: var(--ac);
+.gain-card:hover {
   transform: translateX(4px);
+  border-left-color: var(--sp);
+  border-color: var(--bd-focus);
 }
 
-.list li + li {
-  margin-top: 4px;
+/* 3. AREAS EXPLORED: FULL-WIDTH DECK WITH MAX-WIDTH SAFETY (Point 1) */
+.areas-fullwidth {
+  width: 100%;
+  max-width: 100%;
 }
 
-/* ==========================================================================
-   QUESTION DECK: SWIPEABLE CARDS (Section 5.6)
-   ========================================================================== */
+.areas-header {
+  margin-bottom: 28px;
+}
+
+.areas-header h2 {
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  margin-bottom: 12px;
+}
+
 .deck-scroll-wrapper {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  padding: 12px 4px 28px;
-  margin: 0 -20px;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding: 8px 4px 24px;
   scrollbar-width: thin;
   scrollbar-color: var(--bd) transparent;
+  box-sizing: border-box;
 }
 
 .deck-track {
@@ -630,9 +682,22 @@ h1 {
   gap: 8px;
 }
 
-/* ==========================================================================
-   HOW IT WORKS: DRAWING TIMELINE (Section 5.7)
-   ========================================================================== */
+/* 4. HOW IT WORKS: CENTERED RAIL */
+.how-centered-rail {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.how-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.how-header h2 {
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  margin-bottom: 8px;
+}
+
 .timeline-container {
   position: relative;
   padding: 10px 0;
@@ -645,33 +710,33 @@ h1 {
   position: relative;
 }
 
-/* Vertical line that draws as user scrolls */
+/* Background vertical track */
 .steps::before {
   content: "";
   position: absolute;
-  left: 20px;
-  top: 10px;
-  bottom: 30px;
+  left: 21px;
+  top: 12px;
+  bottom: 28px;
   width: 2px;
   background: var(--bd);
   z-index: 1;
 }
 
+/* Animated drawn progress line */
 .timeline-draw-progress {
   position: absolute;
-  left: 20px;
-  top: 10px;
+  left: 21px;
+  top: 12px;
   width: 2px;
   height: 0%;
   background: var(--ac);
   z-index: 2;
-  transition: height 0.15s ease-out;
+  transition: height 0.1s linear;
 }
 
 .steps li {
   position: relative;
-  padding: 0 0 38px 62px;
-  max-width: 62ch;
+  padding: 0 0 42px 64px;
   z-index: 3;
 }
 
@@ -679,16 +744,16 @@ h1 {
   position: absolute;
   left: 0;
   top: 0;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--surf);
   border: 2px solid var(--bd);
   color: var(--tx);
-  font: 800 1rem var(--font-h);
-  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+  font: 800 1.05rem var(--font-h);
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 
 .steps li.lit .step-circle {
@@ -700,45 +765,62 @@ h1 {
 }
 
 .steps h3 {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   margin-bottom: 6px;
 }
 
 .steps p {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   color: var(--mu);
+  line-height: 1.6;
 }
 
-/* ==========================================================================
-   REGISTER HIGHLIGHTED PANEL
-   ========================================================================== */
-.reg {
+/* 5. REGISTER: SINGLE COLUMN PANEL */
+.reg-single-panel {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.reg-box {
   background: var(--surf);
   border: 1px solid var(--bd);
   border-radius: var(--r-lg);
-  padding: 36px 24px;
-  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.08);
-  position: relative;
-  overflow: hidden;
+  padding: 44px 32px;
+  box-shadow: 0 16px 44px -12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.reg-box h2 {
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  margin-bottom: 16px;
+}
+
+.reg-box .reg-desc {
+  font-size: 1.15rem;
+  color: var(--mu);
+  margin-bottom: 24px;
+  max-width: 48ch;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .dates-line {
   font-weight: 600;
   color: var(--ac);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   display: none;
 }
 
 .note {
-  margin-top: 24px;
+  margin-top: 28px;
   padding: 16px 20px;
   border-left: 3px solid var(--sp);
   background: color-mix(in srgb, var(--sp) 12%, transparent);
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
   font-size: 0.95rem;
-  max-width: 62ch;
   line-height: 1.6;
+  text-align: left;
 }
 
 /* ==========================================================================
@@ -747,7 +829,7 @@ h1 {
 details {
   border-bottom: 1px solid var(--bd);
   padding: 4px 0;
-  max-width: 62ch;
+  max-width: 100%;
 }
 
 summary {
@@ -785,7 +867,7 @@ details p {
 }
 
 /* ==========================================================================
-   SCROLL AS PLAYBACK: BOTTOM MINI PLAYER (Section 5.3 Signature Idea)
+   SCROLL AS PLAYBACK: BOTTOM MINI PLAYER (Section 5.3)
    ========================================================================== */
 .mini-player {
   position: fixed;
@@ -911,7 +993,7 @@ footer p {
 }
 
 /* ==========================================================================
-   MEDIA QUERIES (Desktop Layout & Safe-Areas)
+   DESKTOP MEDIA QUERIES (>= 860px)
    ========================================================================== */
 @media (min-width: 860px) {
   .bar { padding: 14px 40px; }
@@ -920,6 +1002,18 @@ footer p {
   .waveform-section { padding: 24px 40px; }
   footer { padding-left: 40px; padding-right: 40px; }
   
+  /* What you gain becomes 2-column grouped list */
+  .gain-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  /* Single-panel register gets generous padding */
+  .reg-box {
+    padding: 64px 48px;
+  }
+
+  /* Two column standard row for FAQ */
   .row {
     grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
     gap: 64px;
@@ -928,13 +1022,6 @@ footer p {
     position: sticky;
     top: 110px;
     align-self: start;
-  }
-  .reg { padding: 56px; }
-  
-  .deck-scroll-wrapper {
-    margin: 0;
-    padding-left: 0;
-    padding-right: 0;
   }
 }
 
@@ -1040,101 +1127,109 @@ footer p {
     <div class="wave" id="livingWave"></div>
   </div>
 
-  <!-- ABOUT THE SHOW -->
+  <!-- 1. ABOUT THE SHOW: FULL-WIDTH EDITORIAL -->
   <section class="sec" id="about" data-chapter="About the show">
-    <div class="row">
+    <div class="editorial-about">
       <h2>About the show</h2>
-      <div class="body">
-        <p>One Day One Startup is a student entrepreneurship interview series organized by the Entrepreneurship Development Cell (EDC) of Coimbatore Institute of Technology.</p>
-        <p>Students who have a startup idea, or want to build one, sit down for an individual interview with the show’s hosts.</p>
-        <p class="mu">The aim is not to judge or simply promote your idea. Every interview is built so that you leave thinking more clearly about what you are building.</p>
-      </div>
+      <p class="lead-p">
+        One Day One Startup is a student entrepreneurship interview series organized by the Entrepreneurship Development Cell (EDC) of Coimbatore Institute of Technology.
+      </p>
+      <p class="sub-p">
+        Students who have a startup idea, or want to build one, sit down for an individual interview with the show’s hosts.
+      </p>
+      <p class="mu" style="font-size: 1.05rem; line-height: 1.65; max-width: 68ch;">
+        The aim is not to judge or simply promote your idea. Every interview is built so that you leave thinking more clearly about what you are building.
+      </p>
     </div>
   </section>
 
-  <!-- WHAT YOU GAIN (Ruled List per Section 7) -->
+  <!-- 2. WHAT YOU GAIN: 2-COLUMN GROUPED LIST -->
   <section class="sec" id="gain" data-chapter="What you gain">
-    <div class="row">
-      <h2>What you gain</h2>
-      <ul class="list">
-        <li>A critical look at your own idea, including its weak points and its opportunities.</li>
-        <li>A clearer view of your target customers, competitors and alternatives.</li>
-        <li>Practical questions on pricing, marketing, risk and growth.</li>
-        <li>Ideas for improving and scaling what you have started.</li>
-        <li>Questions that are constructive, never meant to embarrass you.</li>
+    <div class="gain-layout">
+      <div class="gain-header">
+        <h2>What you gain</h2>
+      </div>
+      <ul class="gain-grid">
+        <li class="gain-card">A critical look at your own idea, including its weak points and its opportunities.</li>
+        <li class="gain-card">A clearer view of your target customers, competitors and alternatives.</li>
+        <li class="gain-card">Practical questions on pricing, marketing, risk and growth.</li>
+        <li class="gain-card">Ideas for improving and scaling what you have started.</li>
+        <li class="gain-card" style="grid-column: 1 / -1;">Questions that are constructive, never meant to embarrass you.</li>
       </ul>
     </div>
   </section>
 
-  <!-- QUESTION DECK (Swipeable areas explored per Section 5.6) -->
+  <!-- 3. AREAS EXPLORED: FULL-WIDTH QUESTION DECK -->
   <section class="sec" id="areas" data-chapter="Areas explored">
-    <div class="row">
-      <h2>Areas explored</h2>
-      <div>
-        <p class="body" style="margin-bottom: 24px;">During the conversation, the hosts guide you through the core pillars of early building. Tap any card to see how we approach it:</p>
-        
-        <div class="deck-scroll-wrapper" id="deckScroller">
-          <div class="deck-track">
-            <!-- 1. Problem -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 01</div>
-              <h3>Problem <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>The friction point or frustration you noticed on campus or beyond.</p>
-              <div class="deck-detail">We explore who experiences this annoyance every day and why existing workarounds are broken.</div>
-            </div>
+    <div class="areas-fullwidth">
+      <div class="areas-header">
+        <h2>Areas explored</h2>
+        <p class="mu" style="font-size: 1.08rem; max-width: 64ch;">
+          During the conversation, the hosts guide you through the core pillars of early building. Tap any card to explore:
+        </p>
+      </div>
 
-            <!-- 2. Customers -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 02</div>
-              <h3>Customers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>The specific group of people whose lives get easier with your idea.</p>
-              <div class="deck-detail">Who cares the most right now, and how you find your first 20 early adopters.</div>
-            </div>
+      <div class="deck-scroll-wrapper" id="deckScroller">
+        <div class="deck-track">
+          <!-- 1. Problem -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 01</div>
+            <h3>Problem <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>The friction point or frustration you noticed on campus or beyond.</p>
+            <div class="deck-detail">We explore who experiences this annoyance every day and why existing workarounds are broken.</div>
+          </div>
 
-            <!-- 3. Competitors -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 03</div>
-              <h3>Competitors <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>Alternatives, existing tools, or the habit of doing nothing at all.</p>
-              <div class="deck-detail">Why people will switch from their current method to what you are building.</div>
-            </div>
+          <!-- 2. Customers -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 02</div>
+            <h3>Customers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>The specific group of people whose lives get easier with your idea.</p>
+            <div class="deck-detail">Who cares the most right now, and how you find your first 20 early adopters.</div>
+          </div>
 
-            <!-- 4. Pricing & Model -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 04</div>
-              <h3>Pricing & Model <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>How value translates into sustainable economics or revenue.</p>
-              <div class="deck-detail">What customers are genuinely willing to pay for, and what makes unit economics work.</div>
-            </div>
+          <!-- 3. Competitors -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 03</div>
+            <h3>Competitors <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>Alternatives, existing tools, or the habit of doing nothing at all.</p>
+            <div class="deck-detail">Why people will switch from their current method to what you are building.</div>
+          </div>
 
-            <!-- 5. Marketing -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 05</div>
-              <h3>Marketing <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>Organic word-of-mouth and low-cost distribution channels.</p>
-              <div class="deck-detail">Creative, zero-budget tactics to get initial traction without paid ads.</div>
-            </div>
+          <!-- 4. Pricing & Model -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 04</div>
+            <h3>Pricing & Model <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>How value translates into sustainable economics or revenue.</p>
+            <div class="deck-detail">What customers are genuinely willing to pay for, and what makes unit economics work.</div>
+          </div>
 
-            <!-- 6. Risk -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 06</div>
-              <h3>Risk <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>The single biggest reason this idea might stumble or stall.</p>
-              <div class="deck-detail">Spotting blind spots early so you can build safeguards before spending time or money.</div>
-            </div>
+          <!-- 5. Marketing -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 05</div>
+            <h3>Marketing <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>Organic word-of-mouth and low-cost distribution channels.</p>
+            <div class="deck-detail">Creative, zero-budget tactics to get initial traction without paid ads.</div>
+          </div>
 
-            <!-- 7. Growth -->
-            <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
-              <div class="deck-card-num">AREA 07</div>
-              <h3>Growth <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
-              <p>Taking a raw campus prototype and scaling it to more users.</p>
-              <div class="deck-detail">How to expand beyond college walls and build an enduring project.</div>
-            </div>
+          <!-- 6. Risk -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 06</div>
+            <h3>Risk <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>The single biggest reason this idea might stumble or stall.</p>
+            <div class="deck-detail">Spotting blind spots early so you can build safeguards before spending time or money.</div>
+          </div>
+
+          <!-- 7. Growth -->
+          <div class="deck-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="deck-card-num">AREA 07</div>
+            <h3>Growth <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h3>
+            <p>Taking a raw campus prototype and scaling it to more users.</p>
+            <div class="deck-detail">How to expand beyond college walls and build an enduring project.</div>
           </div>
         </div>
-        <div class="deck-hint">
-          <span>← Swipe horizontally to explore all 7 areas</span>
-        </div>
+      </div>
+      <div class="deck-hint">
+        <span>← Swipe horizontally to explore all 7 areas</span>
       </div>
     </div>
   </section>
@@ -1144,10 +1239,12 @@ footer p {
     <div class="wave"></div>
   </div>
 
-  <!-- HOW IT WORKS: DRAWING TIMELINE -->
+  <!-- 4. HOW IT WORKS: CENTERED RAIL -->
   <section class="sec" id="how" data-chapter="How it works">
-    <div class="row">
-      <h2>How it works</h2>
+    <div class="how-centered-rail">
+      <div class="how-header">
+        <h2>How it works</h2>
+      </div>
       <div class="timeline-container">
         <div class="timeline-draw-progress" id="timelineProgress"></div>
         <ol class="steps" id="stepsList">
@@ -1178,29 +1275,27 @@ footer p {
 
   <!-- WHO CAN APPLY -->
   <section class="sec" id="who" data-chapter="Who can apply">
-    <div class="row">
-      <h2>Who can apply</h2>
-      <div class="body">
-        <p>Open to all students of Coimbatore Institute of Technology, from every department.</p>
-      </div>
+    <div class="editorial-about" style="max-width: 680px; margin: 0 auto; text-align: center;">
+      <h2 style="margin-bottom: 16px;">Who can apply</h2>
+      <p style="font-size: 1.2rem; color: var(--mu);">
+        Open to all students of Coimbatore Institute of Technology, from every department.
+      </p>
     </div>
   </section>
 
-  <!-- REGISTER HIGHLIGHTED PANEL -->
+  <!-- 5. REGISTER: SINGLE COLUMN PANEL -->
   <section class="sec" id="register" data-chapter="Register">
-    <div class="reg">
-      <div class="row">
+    <div class="reg-single-panel">
+      <div class="reg-box">
         <h2>Register</h2>
-        <div class="body">
-          <p>Share your idea through the registration form. It takes a few minutes.</p>
-          <p class="dates-line" id="dates"></p>
-          <p style="margin: 24px 0;">
-            <a class="btn btn-magnetic" href="#register" data-cta id="cta2">Register now</a>
-          </p>
-          <!-- Mandatory Disclosure per Phase 0 Confirmed Spec -->
-          <div class="note">
-            By registering, you acknowledge that your interview will be recorded and that content from it may be published.
-          </div>
+        <p class="reg-desc">Share your idea through the registration form. It takes a few minutes.</p>
+        <p class="dates-line" id="dates"></p>
+        <div style="margin: 28px 0;">
+          <a class="btn btn-magnetic" href="#register" data-cta id="cta2">Register now</a>
+        </div>
+        <!-- Mandatory Disclosure per Phase 0 Confirmed Spec -->
+        <div class="note">
+          By registering, you acknowledge that your interview will be recorded and that content from it may be published.
         </div>
       </div>
     </div>
@@ -1247,7 +1342,7 @@ footer p {
   <p id="footerContact">Contact details will be added here.</p>
 </footer>
 
-<!-- SCROLL AS PLAYBACK: PODCAST MINI PLAYER (Section 5.3 Signature Idea) -->
+<!-- SCROLL AS PLAYBACK: PODCAST MINI PLAYER (Section 5.3) -->
 <aside class="mini-player" id="miniPlayer" aria-label="Episode progress navigation">
   <div class="player-top">
     <div class="player-info">
@@ -1262,12 +1357,11 @@ footer p {
 </aside>
 
 <!-- ==========================================================================
-   CONFIG & CLIENT SCRIPTS (Vanilla JS, Zero Dependencies, High Performance)
-   ========================================================================== */ -->
+   CONFIG & CLIENT SCRIPTS
+   ========================================================================== -->
 <script>
 /* --------------------------------------------------------------------------
    CONFIG (Section 8 of Design Brief)
-   Placeholder fields configured cleanly; empty states handled automatically.
    -------------------------------------------------------------------------- */
 const CONFIG = {
   formUrl: "",          // Google Form URL (when available)
@@ -1285,7 +1379,6 @@ document.querySelectorAll("[data-cta]").forEach(function (btn) {
     btn.target = "_blank";
     btn.rel = "noopener noreferrer";
   } else {
-    // If formUrl is empty, button reads "Registration opens soon"
     btn.textContent = "Registration opens soon";
   }
 });
@@ -1315,12 +1408,12 @@ document.querySelectorAll(".wave").forEach(function (w) {
   }
 });
 
-/* 5. Living Waveform: Pointer Reactivity (Desktop) & Scroll Velocity (Touch) */
+/* 5. Living Waveform: Pointer Reactivity (Desktop) & Scroll Velocity (Touch)
+   Because idle animation uses opacity, --react directly sets scaleY! */
 const livingWave = document.getElementById("livingWave");
 if (livingWave) {
   const waveSpans = livingWave.querySelectorAll("span");
   
-  // Pointer reactivity on desktop
   livingWave.addEventListener("mousemove", function (e) {
     const rect = livingWave.getBoundingClientRect();
     const mouseX = e.clientX - rect.left;
@@ -1356,7 +1449,6 @@ if (hero && spotlight) {
 document.querySelectorAll(".deck-card").forEach(function (card) {
   card.addEventListener("click", function () {
     const isOpen = card.classList.contains("open");
-    // Close other cards in track
     document.querySelectorAll(".deck-card").forEach(c => {
       c.classList.remove("open");
       c.setAttribute("aria-expanded", "false");
@@ -1400,7 +1492,6 @@ const timelineProgress = document.getElementById("timelineProgress");
 const stepsList = document.getElementById("stepsList");
 const stepItems = stepsList ? stepsList.querySelectorAll("li") : [];
 
-// Chapter anchors
 const chapters = [
   { id: "about", title: "About the show", code: "CH 01" },
   { id: "gain", title: "What you gain", code: "CH 02" },
@@ -1435,7 +1526,7 @@ window.addEventListener("scroll", function () {
     // A. Parallax drift variable for stage
     root.style.setProperty("--p", (pct / 100).toFixed(3));
 
-    // B. Mini Player Visibility (Visible after 180px scroll)
+    // B. Mini Player Visibility
     if (scrollY > 180) {
       miniPlayer.classList.add("visible");
     } else {
@@ -1446,12 +1537,12 @@ window.addEventListener("scroll", function () {
     playerScrubberFill.style.width = pct.toFixed(1) + "%";
     playerProgressPct.textContent = Math.round(pct) + "%";
 
-    // D. Active Chapter Detection
+    // D. Chapter Detection (Point 4: getBoundingClientRect().top + scrollY)
     for (let i = chapters.length - 1; i >= 0; i--) {
       const el = document.getElementById(chapters[i].id);
       if (el) {
-        const top = el.offsetTop - 180;
-        if (scrollY >= top) {
+        const elTopDoc = el.getBoundingClientRect().top + scrollY - 200;
+        if (scrollY >= elTopDoc) {
           activeChapter = chapters[i];
           playerChapterBadge.textContent = chapters[i].code;
           playerTitleBtn.textContent = chapters[i].title;
@@ -1460,20 +1551,20 @@ window.addEventListener("scroll", function () {
       }
     }
 
-    // E. Draw How-It-Works Timeline
+    // E. Timeline Drawing (Point 3: Trigger on the list's own viewport intersection)
     if (stepsList && timelineProgress) {
       const listRect = stepsList.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      const startDraw = windowH * 0.75;
-      const endDraw = windowH * 0.25;
+      const triggerPoint = window.innerHeight * 0.65;
+      const listTop = listRect.top;
+      const listHeight = listRect.height;
 
-      const progress = Math.min(1, Math.max(0, (startDraw - listRect.top) / (listRect.height)));
+      const rawProgress = (triggerPoint - listTop) / listHeight;
+      const progress = Math.min(1, Math.max(0, rawProgress));
       timelineProgress.style.height = (progress * 100).toFixed(1) + "%";
 
-      // Light up steps sequentially
       stepItems.forEach(function (li) {
         const liRect = li.getBoundingClientRect();
-        if (liRect.top <= startDraw - 20) {
+        if (liRect.top <= triggerPoint) {
           li.classList.add("lit");
         } else {
           li.classList.remove("lit");
@@ -1485,7 +1576,7 @@ window.addEventListener("scroll", function () {
     const scrollDelta = Math.abs(scrollY - lastScrollY);
     lastScrollY = scrollY;
     if (livingWave && scrollDelta > 15) {
-      const boost = Math.min(0.6, scrollDelta * 0.015);
+      const boost = Math.min(0.65, scrollDelta * 0.015);
       livingWave.querySelectorAll("span").forEach(s => {
         s.style.setProperty("--react", boost.toFixed(2));
       });
